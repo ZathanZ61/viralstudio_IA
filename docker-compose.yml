@@ -1,0 +1,18 @@
+# Uso:  defina APP_PASSWORD (obrigatória fora do seu computador) e rode:  docker compose up -d --build
+services:
+  viralstudio:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:?Defina APP_PASSWORD}
+      VIRALSTUDIO_SECRET_KEY: ${VIRALSTUDIO_SECRET_KEY:-}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - viralstudio-data:/data
+    restart: unless-stopped
+volumes:
+  viralstudio-data:

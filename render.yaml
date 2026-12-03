@@ -1,0 +1,20 @@
+# Render.com (precisa de disco persistente => plano pago). Defina os segredos no painel.
+services:
+  - type: web
+    name: viralstudio-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: dados
+      mountPath: /data
+      sizeGB: 10
+    envVars:
+      - key: APP_PASSWORD
+        sync: false
+      - key: VIRALSTUDIO_SECRET_KEY
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: DATA_DIR
+        value: /data

@@ -1,0 +1,57 @@
+# --- Segredos e configuração local (NUNCA publicar) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Dados do usuário: projetos, mídias, exportações, chaves criptografadas ---
+data/
+*.vsproj
+
+# --- Vídeos, fotos e áudios privados (qualquer lugar do projeto) ---
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.ogg
+*.flac
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+# Exceções: imagens do próprio projeto, se um dia forem adicionadas, devem ser liberadas explicitamente aqui
+!public/img/**
+
+# --- Binários locais do FFmpeg (baixe você mesmo; não redistribuímos) ---
+bin/ffmpeg*
+bin/ffprobe*
+
+# --- Temporários ---
+tmp/
+temp/
+.tmp/
+*.tmp
+*.log
+npm-debug.log*
+.cache/
+test-output/
+tests/.tmp/
+
+# --- Node ---
+node_modules/
+
+# --- Sistema / editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
